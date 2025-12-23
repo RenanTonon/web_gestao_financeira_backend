@@ -1,4 +1,4 @@
-import { IsNotEmpty, IsString } from "class-validator";
+import { IsNotEmpty, IsNumber, IsString } from "class-validator";
 
 export class UpdateContaIn {
     @IsNotEmpty()
@@ -12,8 +12,8 @@ export class UpdateContaIn {
     @IsString()
     nomeCategoria:string
     
-    @IsString()
-    valor:string
+    @IsNumber()
+    valor:number
     
     @IsString()
     data:string

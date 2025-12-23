@@ -1,4 +1,4 @@
-import { IsNotEmpty, IsString } from "class-validator";
+import { IsEmpty, IsNotEmpty, IsString } from "class-validator";
 import { Role } from "src/Auth/Role/role.enum";
 
 export class CreateNewUserIn {
@@ -19,8 +19,6 @@ export class CreateNewUserIn {
     @IsString()
     dataNascimento:string
 
-    @IsNotEmpty()
-    @IsString()
+    @IsEmpty()
     role:Role
-
 }

@@ -22,15 +22,22 @@ export class ContaController {
         return await this.contaService.getAllContas(user.idUser)
     }
 
+    @UseGuards(AuthGuard)
+    @Roles(Role.Admin, Role.User)
     @Post()
     async createConta(@Body() conta: CreateContaIn ): Promise<CreateContaOut>{
         return await this.contaService.createConta(conta);
     }
+
+    @UseGuards(AuthGuard)
+    @Roles(Role.Admin, Role.User)
     @Patch()
     async updateConta(@Body() conta:UpdateContaIn):Promise<UpdateContaOut>{
         return await this.contaService.updateConta(conta)
     }
 
+    @UseGuards(AuthGuard)
+    @Roles(Role.Admin, Role.User)
     @Delete()
     async deleteConta(@Body() conta:DeleteContaIn): Promise<string>{
         return this.contaService.deleteConta(conta)

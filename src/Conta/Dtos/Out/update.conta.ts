@@ -1,12 +1,12 @@
-import { IsString } from "class-validator"
+import { IsNumber, IsString } from "class-validator"
 
 export class UpdateContaOut {
 
         @IsString()
         nomeCategoria:string
         
-        @IsString()
-        valor:string
+        @IsNumber()
+        valor:number
         
         @IsString()
         data:string

@@ -11,12 +11,15 @@ import * as bcrypt from 'bcrypt'
 import { UpdateUserIn } from "./Dtos/In/update.user";
 import { UpdateUserOut } from "./Dtos/Out/update.user";
 import { getAllUsersOut } from "./Dtos/Out/get.users";
+import { ContaService } from "src/Conta/conta.service";
 
 @Injectable()
 export class UserService {
    
 
-    constructor(@InjectModel('users') private userModel: Model<Users>, private configService: ConfigService){}
+    constructor(@InjectModel('users') private userModel: Model<Users>, 
+    private configService: ConfigService,
+    private contaService: ContaService ){}
 
     async createUser(newUser: CreateNewUserIn): Promise<CreateNewUserOut> {
         const findUser = await this.userModel.findOne({email: newUser.email});
@@ -24,8 +27,9 @@ export class UserService {
 
         const saltRounds = Number(this.configService.get<number>('BCRYPT_SALT_ROUNDS')) ?? 2
         newUser.senha = await bcrypt.hash(newUser.senha, saltRounds)
-
+        
         const saveUser = new this.userModel(newUser);
+
         const userNew =  await saveUser.save();
         if(!userNew){throw new BadRequestException('Não foi possivel criar usuário')}
         return UserAdapter.toCreatedUser(userNew);
@@ -65,6 +69,7 @@ export class UserService {
     async deleteOneUserById(userId:string):Promise<string>{
         const deleteUser = await this.userModel.findByIdAndDelete(userId)
         if(!deleteUser){throw new BadRequestException('Usuário não encontrado')}
+        const deleteContas = await this.contaService.deleteAllContas({idUser: String(deleteUser._id)})
         return `Usuário deletado`
     }
 

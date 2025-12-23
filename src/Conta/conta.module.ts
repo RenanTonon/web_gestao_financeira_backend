@@ -10,6 +10,6 @@ import { ContaSchema } from './Mongo/conta.schema';
   imports: [MongooseModule.forFeature([{name: 'contas', schema: ContaSchema}]), JwtModule],
   controllers: [ContaController],
   providers: [ContaService],
-  exports:[]
+  exports:[ContaService]
 })
 export class ContaModule {}

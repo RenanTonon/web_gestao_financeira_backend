@@ -1,4 +1,4 @@
-import { IsString, Length } from "class-validator"
+import { IsNumber, IsString, Length } from "class-validator"
 
 export class CreateContaIn {
 
@@ -9,8 +9,8 @@ export class CreateContaIn {
     @IsString()
     nomeCategoria:string
     
-    @IsString()
-    valor:string
+    @IsNumber()
+    valor:number
     
     @IsString()
     data:string

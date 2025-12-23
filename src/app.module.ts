@@ -7,6 +7,7 @@ import { JwtModule } from '@nestjs/jwt'
 import { APP_GUARD } from '@nestjs/core';
 import { RolesGuard } from './Auth/Role/role.guard';
 import { AuthGuard } from './Auth/auth.guard';
+import { ContaModule } from './Conta/conta.module';
  @Module({
   imports: [MongooseModule.forRoot('mongodb://localhost:27017/controle-financeiro'),
     ConfigModule.forRoot({isGlobal:true,}),
@@ -19,7 +20,7 @@ import { AuthGuard } from './Auth/auth.guard';
       inject: [ConfigService]
       
     })
-    ,UserModule,AuthModule],
+    ,UserModule,AuthModule,ContaModule],
   controllers: [],
   providers: [{provide: APP_GUARD, useClass: AuthGuard},{provide: APP_GUARD, useClass: RolesGuard}],
 })

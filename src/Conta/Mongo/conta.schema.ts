@@ -12,7 +12,7 @@ export class Conta {
     nomeCategoria:string
 
     @Prop({required:true})
-    valor:string
+    valor:number
 
     @Prop({required:true})
     data:string

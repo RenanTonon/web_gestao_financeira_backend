@@ -9,6 +9,7 @@ import { CreateContaOut } from "./Dtos/Out/create.conta";
 import { UpdateContaIn } from "./Dtos/In/update.conta";
 import { UpdateContaOut } from "./Dtos/Out/update.conta";
 import { DeleteContaIn } from "./Dtos/In/delete.conta";
+import { DeleteAllContas } from "./Dtos/In/delete.all.contas";
 
 @Injectable()
 export class ContaService {
@@ -40,5 +41,14 @@ export class ContaService {
         const findUser = this.contasModel.findByIdAndDelete(conta.idConta)
         if(!findUser){throw new BadGatewayException("Essa conta não existe")}
         return "Conta excluida."
+    }
+
+    async deleteAllContas(conta:DeleteAllContas):Promise<string>{
+        const findContas = await this.contasModel.find({idUser: conta.idUser})
+        if(!conta){throw new BadGatewayException("Não existe contas")}
+        await Promise.all(findContas.map(contaUser => {
+            return this.contasModel.findByIdAndDelete(contaUser._id)
+        }))
+        return "todas as contas foram deletas"
     }
 }
